@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Captura de Inventario</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <h1>Captura de Inventario</h1>
+    </header>
+
+    <section class="controls">
+      <input id="search" placeholder="Buscar por código o descripción..." autofocus />
+      <div class="buttons">
+        <button id="scan-sim">Simular código</button>
+        <button id="export">Exportar CSV</button>
+        <button id="clear">Limpiar</button>
+      </div>
+    </section>
+
+    <section class="item-panel">
+      <div id="item-info" class="card empty">
+        <div class="meta">Ingrese o seleccione un código</div>
+      </div>
+
+      <div id="capture" class="card hidden">
+        <div class="row">
+          <label>Código</label>
+          <div id="code" class="value"></div>
+        </div>
+        <div class="row">
+          <label>Descripción</label>
+          <div id="desc" class="value"></div>
+        </div>
+        <div class="row">
+          <label>Grupo</label>
+          <div id="group" class="value"></div>
+        </div>
+        <div class="row">
+          <label>Costo promedio</label>
+          <div id="cost" class="value"></div>
+        </div>
+        <div class="row">
+          <label for="qty">Cantidad</label>
+          <input id="qty" type="number" min="0" step="1" value="1" />
+        </div>
+        <div class="actions">
+          <button id="add">Agregar</button>
+          <button id="cancel">Cancelar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="list-panel">
+      <h2>Capturas</h2>
+      <div id="list"></div>
+      <div class="summary">
+        <div>Total ítems: <span id="total-items">0</span></div>
+        <div>Total piezas: <span id="total-qty">0</span></div>
+      </div>
+    </section>
+
+    <footer>
+      <small>Datos en memoria del navegador (localStorage)</small>
+    </footer>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
